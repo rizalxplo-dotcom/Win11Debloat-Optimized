@@ -2,9 +2,12 @@
 
 [![GitHub Release](https://img.shields.io/github/v/release/betmenXsec/Win11Debloat-Optimized?style=for-the-badge&label=Rilis%20Terbaru)](https://github.com/betmenXsec/Win11Debloat-Optimized/releases/latest)
 
-Ini adalah versi modifikasi dari Win11Debloat yang dioptimasi oleh **betmenXsec**, menampilkan optimasi RAM kustom, pemblokiran telemetri yang diperluas, dan pembersihan aplikasi OEM multi-brand.
+> [!NOTE]
+> Repositori ini adalah fork modifikasi dan optimasi kustom dari script asli **Win11Debloat** yang dibuat oleh **[Raphire](https://github.com/Raphire)**. Seluruh kredit untuk basis kode fondasi dan arsitekturnya sepenuhnya milik proyek asli: **[Raphire/Win11Debloat](https://github.com/Raphire/Win11Debloat)**.
+>
+> Modifikasi/fork ini dikelola oleh **betmenXsec** dengan fokus optimasi khusus untuk memaksimalkan pemulihan RAM idle, menonaktifkan service telemetri tingkat lanjut, dan memperluas pembersihan aplikasi OEM ke berbagai merek PC (Dell, Lenovo, Asus, Acer).
 
-Win11Debloat adalah script PowerShell ringan dan mudah digunakan yang memungkinkan kamu dengan cepat membersihkan dan mengkustomisasi pengalaman Windows. Tidak perlu instalasi! Kamu bisa menggunakannya untuk menghapus aplikasi bawaan, menonaktifkan telemetri, menghilangkan elemen antarmuka yang mengganggu, **mengoptimasi penggunaan RAM**, dan banyak lagi.
+Win11Debloat adalah script PowerShell ringan dan mudah digunakan yang memungkinkan kamu dengan cepat membersihkan dan mengkustomisasi pengalaman Windows. Tidak perlu instalasi! Kamu bisa menggunakannya untuk menghapus aplikasi bawaan, menonaktifkan telemetri, menghilangkan elemen antarmuka yang mengganggu, **mengoptimasi penggunaan RAM**, dan banyak lagi. Silakan merujuk ke proyek asli untuk perilaku default dan pembaruan dari hulu.
 
 ---
 
