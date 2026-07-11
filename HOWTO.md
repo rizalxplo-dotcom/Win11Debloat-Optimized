@@ -192,10 +192,10 @@ Win11Debloat now supports **5 major PC brands** for OEM software removal:
 **Impact of disabling**: First app launch after boot may be slightly slower. Overall system responsiveness often improves due to more free RAM.
 
 ```powershell
-# Disable
+# Disable (immediately stops the SysMain service as well)
 .\Win11Debloat.ps1 -DisableSysMain
 
-# Undo (re-enable)
+# Undo (re-enable and starts the service immediately)
 # Use the GUI and check the "Enable SysMain" undo option
 ```
 
@@ -208,6 +208,7 @@ Win11Debloat now supports **5 major PC brands** for OEM software removal:
 **Impact of disabling**: Start Menu search and File Explorer search may be slightly slower, as results are found on-demand instead of from a pre-built index.
 
 ```powershell
+# Disable (immediately stops the WSearch service as well)
 .\Win11Debloat.ps1 -DisableSearchIndexing
 ```
 
@@ -357,12 +358,9 @@ Set-ExecutionPolicy Unrestricted -Scope Process -Force
 Use the Advanced method — run directly from PowerShell instead of `Run.bat`.
 
 ### High RAM after running -OptimizeRAM
-Some changes require a **reboot** to take effect, especially:
-- DisableSysMain (service restart needed)
-- DisableSearchIndexing (service restart needed)
-- DisableHibernation (hiberfile.sys deleted on reboot)
+Some changes, such as deleting `hiberfile.sys` (via `-DisableHibernation`), require a **reboot** to take effect. However, the script **immediately stops the SysMain and WSearch services** during execution, providing instant RAM relief even before a reboot.
 
-**Always reboot after running the script.**
+**Always reboot after running the script to fully apply all settings.**
 
 ### OEM apps reappear after Windows Update
 Some OEM apps may be re-provisioned by Windows Update. Run the OEM removal command again after major updates, or use Sysprep mode to prevent this:

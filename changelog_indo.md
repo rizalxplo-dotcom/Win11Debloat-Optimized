@@ -9,14 +9,15 @@ Semua perubahan penting pada Win11Debloat didokumentasikan di file ini.
 ### 🆕 Fitur Baru
 
 #### Optimasi RAM & Service
-- **`-DisableSysMain`** — Menonaktifkan service SysMain (Superfetch) yang memuat aplikasi ke RAM secara otomatis. Bisa menghemat **1-2GB** RAM idle. Sangat efektif untuk PC dengan RAM ≤8GB.
-- **`-DisableSearchIndexing`** — Mengubah service Windows Search (WSearch) ke startup manual. Mengurangi penggunaan RAM dan disk I/O di latar belakang. Pencarian tetap berfungsi secara on-demand.
+- **`-DisableSysMain`** — Menonaktifkan service SysMain (Superfetch) yang memuat aplikasi ke RAM secara otomatis. Bisa menghemat **1-2GB** RAM idle. Sangat efektif untuk PC dengan RAM ≤8GB. *Sekarang service yang sedang berjalan langsung dihentikan secara instan.*
+- **`-DisableSearchIndexing`** — Mengubah service Windows Search (WSearch) ke startup manual. Mengurangi penggunaan RAM dan disk I/O di latar belakang. Pencarian tetap berfungsi secara on-demand. *Sekarang service yang sedang berjalan langsung dihentikan secara instan.*
 - **`-DisableHibernation`** — Menonaktifkan hibernasi dan fast startup (HiberbootEnabled). Menghapus file `hiberfile.sys` yang menghabiskan ruang disk sebesar total RAM.
 - **`-DisableActivityHistory`** — Menonaktifkan Windows Activity History (Timeline). Menghentikan pengumpulan dan upload data penggunaan aplikasi/file di latar belakang.
 - **`-OptimizeRAM`** — **Switch satu-perintah** yang mengaktifkan semua optimasi RAM sekaligus:
   - `DisableAISvcAutoStart`, `DisableRecall`, `DisableCopilot`, `DisableWidgets`
   - `DisableTelemetry`, `DisableDeliveryOptimization`
   - `DisableSysMain`, `DisableSearchIndexing`, `DisableActivityHistory`
+  *(Semua service yang berjalan akan langsung dimatikan seketika untuk kelegaan RAM langsung.)*
 
 #### Penghapusan Aplikasi OEM Multi-Brand
 - **`-RemoveDellApps`** — Menghapus 7 aplikasi OEM Dell (SupportAssist, CommandUpdate, Optimizer, Update, DigitalDelivery, MobileConnect, PartnerPromo)

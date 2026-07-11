@@ -194,6 +194,7 @@ Win11Debloat sekarang mendukung **5 merek PC utama** untuk penghapusan software 
 **Dampak menonaktifkan**: Pembukaan pertama aplikasi setelah boot mungkin sedikit lebih lambat. Responsifitas sistem secara keseluruhan sering membaik karena RAM lebih banyak tersedia.
 
 ```powershell
+# Nonaktifkan (seketika menghentikan service SysMain juga)
 .\Win11Debloat.ps1 -DisableSysMain
 ```
 
@@ -206,6 +207,7 @@ Win11Debloat sekarang mendukung **5 merek PC utama** untuk penghapusan software 
 **Dampak menonaktifkan**: Pencarian Start Menu dan File Explorer mungkin sedikit lebih lambat, karena hasil ditemukan secara on-demand bukan dari index yang sudah dibuat.
 
 ```powershell
+# Nonaktifkan (seketika menghentikan service WSearch juga)
 .\Win11Debloat.ps1 -DisableSearchIndexing
 ```
 
@@ -355,12 +357,9 @@ Set-ExecutionPolicy Unrestricted -Scope Process -Force
 Gunakan metode Advanced — jalankan langsung dari PowerShell, bukan dari `Run.bat`.
 
 ### RAM masih tinggi setelah menjalankan -OptimizeRAM
-Beberapa perubahan memerlukan **restart** untuk berlaku, terutama:
-- DisableSysMain (service perlu restart)
-- DisableSearchIndexing (service perlu restart)
-- DisableHibernation (hiberfile.sys dihapus saat reboot)
+Beberapa perubahan, seperti menghapus file `hiberfile.sys` (lewat `-DisableHibernation`), membutuhkan **restart** untuk berlaku sepenuhnya. Namun, script **seketika mematikan service SysMain dan WSearch** saat eksekusi berlangsung, sehingga RAM langsung lega seketika bahkan sebelum komputer di-restart.
 
-**Selalu restart komputer setelah menjalankan script.**
+**Selalu restart komputer setelah menjalankan script untuk menerapkan semua pengaturan secara penuh.**
 
 ### Aplikasi OEM muncul kembali setelah Windows Update
 Beberapa aplikasi OEM mungkin di-provisioning ulang oleh Windows Update. Jalankan perintah penghapusan OEM lagi setelah update besar, atau gunakan mode Sysprep untuk mencegah ini:

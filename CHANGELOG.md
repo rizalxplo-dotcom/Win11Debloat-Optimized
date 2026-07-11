@@ -9,14 +9,15 @@ All notable changes to Win11Debloat are documented in this file.
 ### 🆕 New Features
 
 #### RAM & Service Optimization
-- **`-DisableSysMain`** — Disables the SysMain (Superfetch) service that preloads apps into RAM. Can free **1-2GB** of idle RAM. Especially effective on PCs with ≤8GB RAM.
-- **`-DisableSearchIndexing`** — Sets the Windows Search (WSearch) indexing service to manual startup. Reduces background RAM and disk I/O. Search still works on-demand.
+- **`-DisableSysMain`** — Disables the SysMain (Superfetch) service that preloads apps into RAM. Can free **1-2GB** of idle RAM. Especially effective on PCs with ≤8GB RAM. *Now immediately stops the running service.*
+- **`-DisableSearchIndexing`** — Sets the Windows Search (WSearch) indexing service to manual startup. Reduces background RAM and disk I/O. Search still works on-demand. *Now immediately stops the running service.*
 - **`-DisableHibernation`** — Disables hibernation and fast startup (HiberbootEnabled). Removes `hiberfile.sys` which consumes disk space equal to your total RAM size.
 - **`-DisableActivityHistory`** — Disables Windows Activity History (Timeline). Stops background collection and upload of app/file usage data.
 - **`-OptimizeRAM`** — **One-command convenience switch** that enables all RAM-targeted optimizations at once:
   - `DisableAISvcAutoStart`, `DisableRecall`, `DisableCopilot`, `DisableWidgets`
   - `DisableTelemetry`, `DisableDeliveryOptimization`
   - `DisableSysMain`, `DisableSearchIndexing`, `DisableActivityHistory`
+  *(All running services are stopped immediately for instant RAM relief.)*
 
 #### Multi-Brand OEM App Removal
 - **`-RemoveDellApps`** — Removes 7 Dell OEM apps (SupportAssist, CommandUpdate, Optimizer, Update, DigitalDelivery, MobileConnect, PartnerPromo)
