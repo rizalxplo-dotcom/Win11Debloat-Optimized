@@ -37,6 +37,16 @@ function Invoke-FeatureApply {
                 # Also disable telemetry scheduled tasks
                 Disable-TelemetryScheduledTasks
             }
+            'DisableSysMain' {
+                if (-not $script:Params.ContainsKey("WhatIf")) {
+                    Get-Service -Name "SysMain" -ErrorAction SilentlyContinue | Where-Object { $_.Status -eq 'Running' } | Stop-Service -Force -ErrorAction SilentlyContinue
+                }
+            }
+            'DisableSearchIndexing' {
+                if (-not $script:Params.ContainsKey("WhatIf")) {
+                    Get-Service -Name "WSearch" -ErrorAction SilentlyContinue | Where-Object { $_.Status -eq 'Running' } | Stop-Service -Force -ErrorAction SilentlyContinue
+                }
+            }
         }
         return
     }
@@ -236,6 +246,18 @@ function Invoke-FeatureUndo {
         'DisableTelemetry' {
             # Also re-enable telemetry scheduled tasks
             Enable-TelemetryScheduledTasks
+            return
+        }
+        'DisableSysMain' {
+            if (-not $script:Params.ContainsKey("WhatIf")) {
+                Get-Service -Name "SysMain" -ErrorAction SilentlyContinue | Where-Object { $_.Status -ne 'Running' } | Start-Service -ErrorAction SilentlyContinue
+            }
+            return
+        }
+        'DisableSearchIndexing' {
+            if (-not $script:Params.ContainsKey("WhatIf")) {
+                Get-Service -Name "WSearch" -ErrorAction SilentlyContinue | Where-Object { $_.Status -ne 'Running' } | Start-Service -ErrorAction SilentlyContinue
+            }
             return
         }
     }
