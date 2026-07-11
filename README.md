@@ -1,9 +1,9 @@
 # Win11Debloat-Optimized
 
-[![GitHub Release](https://img.shields.io/github/v/release/rizalxplo-dotcom/Win11Debloat-Optimized?style=for-the-badge&label=Latest%20release)](https://github.com/rizalxplo-dotcom/Win11Debloat-Optimized/releases/latest)
-[![Join the Discussion](https://img.shields.io/badge/Join-the%20Discussion-2D9F2D?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rizalxplo-dotcom/Win11Debloat-Optimized/discussions)
+[![GitHub Release](https://img.shields.io/github/v/release/betmenXsec/Win11Debloat-Optimized?style=for-the-badge&label=Latest%20release)](https://github.com/betmenXsec/Win11Debloat-Optimized/releases/latest)
+[![Join the Discussion](https://img.shields.io/badge/Join-the%20Discussion-2D9F2D?style=for-the-badge&logo=github&logoColor=white)](https://github.com/betmenXsec/Win11Debloat-Optimized/discussions)
 
-This is an optimized fork of Win11Debloat by **rizalxplo-dotcom** featuring custom RAM optimizations, extended telemetry blocking, and multi-brand OEM app removal.
+This is an optimized fork of Win11Debloat by **betmenXsec** featuring custom RAM optimizations, extended telemetry blocking, and multi-brand OEM app removal.
 
 Win11Debloat is a lightweight, easy to use PowerShell script that allows you to quickly declutter and customize your Windows experience, no installation required! You can use it to remove pre-installed apps, disable telemetry, remove intrusive interface elements and much more. No need to painstakingly go through all the settings yourself or remove apps one by one. Win11Debloat makes the process quick and easy!
 
@@ -14,7 +14,7 @@ The script also includes many features that system administrators and power user
 ## Usage
 
 > [!Warning]
-> Great care went into making sure this script does not unintentionally break any OS functionality, but use at your own risk! If you run into any issues, please report them [here](https://github.com/rizalxplo-dotcom/Win11Debloat-Optimized/issues).
+> Great care went into making sure this script does not unintentionally break any OS functionality, but use at your own risk! If you run into any issues, please report them [here](https://github.com/betmenXsec/Win11Debloat-Optimized/issues).
 
 ### Quick method
 
@@ -24,7 +24,7 @@ Download & run the script automatically via PowerShell.
 2. Copy and paste the command below into PowerShell:
 
 ```PowerShell
-& ([scriptblock]::Create((irm "https://raw.githubusercontent.com/rizalxplo-dotcom/Win11Debloat-Optimized/main/Win11Debloat.ps1")))
+& ([scriptblock]::Create((irm "https://raw.githubusercontent.com/betmenXsec/Win11Debloat-Optimized/main/Win11Debloat.ps1")))
 ```
 
 3. Wait for the script to automatically download and run Win11Debloat.
@@ -37,7 +37,7 @@ This method supports command-line parameters to customize the behaviour of the s
 <details>
   <summary>Manually download & run the script.</summary><br/>
 
-  1. [Download the latest version of the script](https://github.com/rizalxplo-dotcom/Win11Debloat-Optimized/archive/refs/heads/main.zip), and extract the .ZIP file to your desired location.
+  1. [Download the latest version of the script](https://github.com/betmenXsec/Win11Debloat-Optimized/archive/refs/heads/main.zip), and extract the .ZIP file to your desired location.
   2. Navigate to the Win11Debloat folder
   3. Double click the `Run.bat` file to start the script. NOTE: If the console window immediately closes and nothing happens, try the advanced method below.
   4. Accept the Windows UAC prompt to run the script as administrator, this is required for the script to function.
@@ -49,7 +49,7 @@ This method supports command-line parameters to customize the behaviour of the s
 <details>
   <summary>Manually download the script & run the script via PowerShell. Recommended for advanced users.</summary><br/>
 
-  1. [Download the latest version of the script](https://github.com/rizalxplo-dotcom/Win11Debloat-Optimized/archive/refs/heads/main.zip), and extract the .ZIP file to your desired location.
+  1. [Download the latest version of the script](https://github.com/betmenXsec/Win11Debloat-Optimized/archive/refs/heads/main.zip), and extract the .ZIP file to your desired location.
   2. Open PowerShell or Terminal as an administrator.
   3. Temporarily enable PowerShell execution by entering the following command:
 

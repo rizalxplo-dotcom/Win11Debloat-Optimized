@@ -1,8 +1,8 @@
 # Win11Debloat-Optimized (Bahasa Indonesia)
 
-[![GitHub Release](https://img.shields.io/github/v/release/rizalxplo-dotcom/Win11Debloat-Optimized?style=for-the-badge&label=Rilis%20Terbaru)](https://github.com/rizalxplo-dotcom/Win11Debloat-Optimized/releases/latest)
+[![GitHub Release](https://img.shields.io/github/v/release/betmenXsec/Win11Debloat-Optimized?style=for-the-badge&label=Rilis%20Terbaru)](https://github.com/betmenXsec/Win11Debloat-Optimized/releases/latest)
 
-Ini adalah versi modifikasi dari Win11Debloat yang dioptimasi oleh **rizalxplo-dotcom**, menampilkan optimasi RAM kustom, pemblokiran telemetri yang diperluas, dan pembersihan aplikasi OEM multi-brand.
+Ini adalah versi modifikasi dari Win11Debloat yang dioptimasi oleh **betmenXsec**, menampilkan optimasi RAM kustom, pemblokiran telemetri yang diperluas, dan pembersihan aplikasi OEM multi-brand.
 
 Win11Debloat adalah script PowerShell ringan dan mudah digunakan yang memungkinkan kamu dengan cepat membersihkan dan mengkustomisasi pengalaman Windows. Tidak perlu instalasi! Kamu bisa menggunakannya untuk menghapus aplikasi bawaan, menonaktifkan telemetri, menghilangkan elemen antarmuka yang mengganggu, **mengoptimasi penggunaan RAM**, dan banyak lagi.
 
@@ -16,7 +16,7 @@ Win11Debloat adalah script PowerShell ringan dan mudah digunakan yang memungkink
 
 ```powershell
 # Buka PowerShell sebagai Administrator, lalu jalankan:
-& ([scriptblock]::Create((irm "https://raw.githubusercontent.com/rizalxplo-dotcom/Win11Debloat-Optimized/main/Win11Debloat.ps1")))
+& ([scriptblock]::Create((irm "https://raw.githubusercontent.com/betmenXsec/Win11Debloat-Optimized/main/Win11Debloat.ps1")))
 ```
 
 ### Cara Manual
