@@ -100,7 +100,9 @@ Jika kamu ingin kontrol lebih, pakai parameter individual:
 
 ## Penghapusan Bloatware OEM
 
-Win11Debloat sekarang mendukung **5 merek PC utama** untuk penghapusan software OEM:
+Win11Debloat sekarang mendukung **5 merek PC utama** untuk penghapusan software OEM.
+
+> **Catatan**: Paket Store/Appx dihapus otomatis. Aplikasi OEM Win32 tertentu dihapus lewat WinGet jika tersedia (`Dell.CommandUpdate`, `Dell.Optimizer`, `Asus.ArmouryCrate`); aplikasi OEM Win32 lainnya tidak disentuh dan mungkin perlu di-uninstall manual lewat uninstaller vendor. Lihat batasan lengkap di bawah.
 
 ### Per Merek
 
@@ -108,13 +110,13 @@ Win11Debloat sekarang mendukung **5 merek PC utama** untuk penghapusan software 
 # HP (20 app: SupportAssist, AIExperienceCenter, JumpStarts, dll.)
 .\Win11Debloat.ps1 -RemoveHPApps
 
-# Dell (7 app: SupportAssist, CommandUpdate, Optimizer, PartnerPromo, dll.)
+# Dell (7 app Store + 2 app Win32: SupportAssist, CommandUpdate, Optimizer, PartnerPromo, dll.)
 .\Win11Debloat.ps1 -RemoveDellApps
 
 # Lenovo (4 app: Vantage, VantageService, LenovoID, LenovoNow)
 .\Win11Debloat.ps1 -RemoveLenovoApps
 
-# Asus / ROG (5 app: MyASUS, SystemControl, BatteryHealth, ArmouryCrate)
+# Asus / ROG (5 app Store + 1 app Win32: MyASUS, SystemControl, BatteryHealth, ArmouryCrate)
 .\Win11Debloat.ps1 -RemoveAsusApps
 
 # Acer (4 app: Portal, QuickAccess, AcerCare, CollectionS)
@@ -130,7 +132,7 @@ Win11Debloat sekarang mendukung **5 merek PC utama** untuk penghapusan software 
 ### Daftar Aplikasi Per Brand
 
 <details>
-<summary><b>Dell (7 aplikasi)</b></summary>
+<summary><b>Dell (9 aplikasi)</b></summary>
 
 | Aplikasi | Package ID |
 |---|---|
@@ -141,6 +143,8 @@ Win11Debloat sekarang mendukung **5 merek PC utama** untuk penghapusan software 
 | Dell Optimizer | `DellInc.DellOptimizer` |
 | Dell Update | `DellInc.DellUpdate` |
 | Dell Partner Promo | `DellInc.PartnerPromo` |
+| Dell Command Update (WinGet) | `Dell.CommandUpdate` |
+| Dell Optimizer (WinGet) | `Dell.Optimizer` |
 
 </details>
 
@@ -157,7 +161,7 @@ Win11Debloat sekarang mendukung **5 merek PC utama** untuk penghapusan software 
 </details>
 
 <details>
-<summary><b>Asus / ROG (5 aplikasi)</b></summary>
+<summary><b>Asus / ROG (6 aplikasi)</b></summary>
 
 | Aplikasi | Package ID |
 |---|---|
@@ -166,6 +170,7 @@ Win11Debloat sekarang mendukung **5 merek PC utama** untuk penghapusan software 
 | ASUS System Control | `AsusCorporation.ASUSSystemControl` |
 | ASUS Battery Health | `AsusCorporation.ASUSBatteryHealthCharging` |
 | Armoury Crate | `ASUSTeK.ArmouryCrate` |
+| Armoury Crate (WinGet) | `Asus.ArmouryCrate` |
 
 </details>
 
@@ -180,6 +185,8 @@ Win11Debloat sekarang mendukung **5 merek PC utama** untuk penghapusan software 
 | Acer Collection S | `AcerIncorporated.AcerCollectionS` |
 
 </details>
+
+**Batasan**: Penghapusan bersifat best-effort. Paket Store/Appx di-uninstall langsung; entri Win32 bertanda "(WinGet)" di-uninstall lewat WinGet dan membutuhkan WinGet terpasang. Aplikasi OEM Win32 yang tidak ada di daftar (misalnya Dell SupportAssist Win32, Lenovo Vantage Win32, MyASUS Win32) **tidak** dihapus oleh script — gunakan uninstaller vendor. Aplikasi Store yang dihapus juga bisa dipulihkan kembali oleh Windows Update.
 
 ---
 
@@ -285,9 +292,9 @@ Menonaktifkan Windows Timeline / Activity History yang:
 | `-DisableSearchIndexing` | Ubah Windows Search ke startup manual | RAM |
 | `-DisableHibernation` | Nonaktifkan hibernasi + fast startup | Disk/RAM |
 | `-DisableActivityHistory` | Nonaktifkan Activity History/Timeline | Privasi/RAM |
-| `-RemoveDellApps` | Hapus 7 aplikasi OEM Dell | OEM |
+| `-RemoveDellApps` | Hapus 9 aplikasi OEM Dell (7 Appx + 2 WinGet) | OEM |
 | `-RemoveLenovoApps` | Hapus 4 aplikasi OEM Lenovo | OEM |
-| `-RemoveAsusApps` | Hapus 5 aplikasi OEM Asus/ROG | OEM |
+| `-RemoveAsusApps` | Hapus 6 aplikasi OEM Asus/ROG (5 Appx + 1 WinGet) | OEM |
 | `-RemoveAcerApps` | Hapus 4 aplikasi OEM Acer | OEM |
 | `-OptimizeRAM` | Terapkan semua 9 tweak RAM sekaligus | Meta |
 

@@ -1,7 +1,7 @@
 # Win11Debloat-Optimized
 
-[![GitHub Release](https://img.shields.io/github/v/release/betmenXsec/Win11Debloat-Optimized?style=for-the-badge&label=Latest%20release)](https://github.com/betmenXsec/Win11Debloat-Optimized/releases/latest)
-[![Join the Discussion](https://img.shields.io/badge/Join-the%20Discussion-2D9F2D?style=for-the-badge&logo=github&logoColor=white)](https://github.com/betmenXsec/Win11Debloat-Optimized/discussions)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-Win11Debloat--Optimized-181717?style=for-the-badge&logo=github)](https://github.com/rizalxplo-dotcom/Win11Debloat-Optimized)
+[![Report Bug](https://img.shields.io/badge/Report-Bug-red?style=for-the-badge&logo=github)](https://github.com/rizalxplo-dotcom/Win11Debloat-Optimized/issues)
 
 > [!NOTE]
 > This repository is a custom optimized and tuned fork of the original **Win11Debloat** script created by **[Raphire](https://github.com/Raphire)**. All credits for the foundational codebase and architecture go to the original project: **[Raphire/Win11Debloat](https://github.com/Raphire/Win11Debloat)**.
@@ -17,7 +17,7 @@ The script also includes many features that system administrators and power user
 ## Usage
 
 > [!Warning]
-> Great care went into making sure this script does not unintentionally break any OS functionality, but use at your own risk! If you run into any issues, please report them [here](https://github.com/betmenXsec/Win11Debloat-Optimized/issues).
+> Great care went into making sure this script does not unintentionally break any OS functionality, but use at your own risk! If you run into any issues, please report them [here](https://github.com/rizalxplo-dotcom/Win11Debloat-Optimized/issues).
 
 ### Quick method
 
@@ -27,7 +27,7 @@ Download & run the script automatically via PowerShell.
 2. Copy and paste the command below into PowerShell:
 
 ```PowerShell
-& ([scriptblock]::Create((irm "https://raw.githubusercontent.com/betmenXsec/Win11Debloat-Optimized/main/Win11Debloat.ps1")))
+& ([scriptblock]::Create((irm "https://raw.githubusercontent.com/rizalxplo-dotcom/Win11Debloat-Optimized/main/Scripts/Get.ps1")))
 ```
 
 3. Wait for the script to automatically download and run Win11Debloat.
@@ -40,7 +40,7 @@ This method supports command-line parameters to customize the behaviour of the s
 <details>
   <summary>Manually download & run the script.</summary><br/>
 
-  1. [Download the latest version of the script](https://github.com/betmenXsec/Win11Debloat-Optimized/archive/refs/heads/main.zip), and extract the .ZIP file to your desired location.
+  1. [Download the latest version of the script](https://github.com/rizalxplo-dotcom/Win11Debloat-Optimized/archive/refs/heads/main.zip), and extract the .ZIP file to your desired location.
   2. Navigate to the Win11Debloat folder
   3. Double click the `Run.bat` file to start the script. NOTE: If the console window immediately closes and nothing happens, try the advanced method below.
   4. Accept the Windows UAC prompt to run the script as administrator, this is required for the script to function.
@@ -52,7 +52,7 @@ This method supports command-line parameters to customize the behaviour of the s
 <details>
   <summary>Manually download the script & run the script via PowerShell. Recommended for advanced users.</summary><br/>
 
-  1. [Download the latest version of the script](https://github.com/betmenXsec/Win11Debloat-Optimized/archive/refs/heads/main.zip), and extract the .ZIP file to your desired location.
+  1. [Download the latest version of the script](https://github.com/rizalxplo-dotcom/Win11Debloat-Optimized/archive/refs/heads/main.zip), and extract the .ZIP file to your desired location.
   2. Open PowerShell or Terminal as an administrator.
   3. Temporarily enable PowerShell execution by entering the following command:
 
@@ -82,7 +82,7 @@ Below is an overview of the key features and functionality offered by Win11Deblo
 #### App Removal
 
 - Remove a wide variety of preinstalled apps. Click [here](https://github.com/Raphire/Win11Debloat/wiki/App-Removal) for more info.
-- **Remove OEM bloatware by brand**: Dell (`-RemoveDellApps`), HP (`-RemoveHPApps`), Lenovo (`-RemoveLenovoApps`), Asus/ROG (`-RemoveAsusApps`), Acer (`-RemoveAcerApps`).
+- **Remove OEM bloatware by brand**: Dell (`-RemoveDellApps`), HP (`-RemoveHPApps`), Lenovo (`-RemoveLenovoApps`), Asus/ROG (`-RemoveAsusApps`), Acer (`-RemoveAcerApps`). Best-effort: Store/Appx packages are removed automatically, plus selected Win32 apps available through WinGet; remaining Win32 OEM apps may need the vendor uninstaller.
 
 #### Privacy & Suggested Content
 

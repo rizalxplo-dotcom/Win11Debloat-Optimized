@@ -61,7 +61,7 @@ function Show-AboutDialog {
     
     # Project link click handler
     $projectLink.Add_MouseLeftButtonDown({
-        Start-Process "https://github.com/Raphire/Win11Debloat"
+        Start-Process "https://github.com/rizalxplo-dotcom/Win11Debloat-Optimized"
     })
     
     # Ko-fi link click handler

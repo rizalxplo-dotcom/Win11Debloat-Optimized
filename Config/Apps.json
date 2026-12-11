@@ -1243,6 +1243,30 @@
       "SelectedByDefault": false,
       "Recommendation": "safe",
       "RemovalMethod": "Appx"
+    },
+    {
+      "FriendlyName": "Dell Command Update (WinGet)",
+      "AppId": "Dell.CommandUpdate",
+      "Description": "Dell OEM tool for BIOS, firmware, and driver updates (Win32 app removed via WinGet)",
+      "SelectedByDefault": false,
+      "Recommendation": "optional",
+      "RemovalMethod": "WinGet"
+    },
+    {
+      "FriendlyName": "Dell Optimizer (WinGet)",
+      "AppId": "Dell.Optimizer",
+      "Description": "Dell OEM PC optimization tool that runs background processes (Win32 app removed via WinGet)",
+      "SelectedByDefault": false,
+      "Recommendation": "optional",
+      "RemovalMethod": "WinGet"
+    },
+    {
+      "FriendlyName": "Armoury Crate (WinGet)",
+      "AppId": "Asus.ArmouryCrate",
+      "Description": "Asus ROG OEM app for RGB lighting, fan curves, and gaming mode (Win32 app removed via WinGet)",
+      "SelectedByDefault": false,
+      "Recommendation": "optional",
+      "RemovalMethod": "WinGet"
     }
   ],
   "Presets": [
@@ -1288,11 +1312,14 @@
         "DellInc.DellOptimizer",
         "DellInc.DellUpdate",
         "DellInc.PartnerPromo",
+        "Dell.CommandUpdate",
+        "Dell.Optimizer",
         "AsusCorporation.MyASUS",
         "B9ECED6F.MyAsus",
         "AsusCorporation.ASUSSystemControl",
         "AsusCorporation.ASUSBatteryHealthCharging",
         "ASUSTeK.ArmouryCrate",
+        "Asus.ArmouryCrate",
         "AcerIncorporated.AcerPortal",
         "AcerIncorporated.QuickAccess",
         "AcerIncorporated.AcerCare",
@@ -1333,7 +1360,9 @@
         "DellInc.DellCommandUpdate",
         "DellInc.DellOptimizer",
         "DellInc.DellUpdate",
-        "DellInc.PartnerPromo"
+        "DellInc.PartnerPromo",
+        "Dell.CommandUpdate",
+        "Dell.Optimizer"
       ]
     },
     {
@@ -1352,7 +1381,8 @@
         "B9ECED6F.MyAsus",
         "AsusCorporation.ASUSSystemControl",
         "AsusCorporation.ASUSBatteryHealthCharging",
-        "ASUSTeK.ArmouryCrate"
+        "ASUSTeK.ArmouryCrate",
+        "Asus.ArmouryCrate"
       ]
     },
     {

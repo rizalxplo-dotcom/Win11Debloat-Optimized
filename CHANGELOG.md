@@ -20,31 +20,31 @@ All notable changes to Win11Debloat are documented in this file.
   *(All running services are stopped immediately for instant RAM relief.)*
 
 #### Multi-Brand OEM App Removal
-- **`-RemoveDellApps`** — Removes 7 Dell OEM apps (SupportAssist, CommandUpdate, Optimizer, Update, DigitalDelivery, MobileConnect, PartnerPromo)
+- **`-RemoveDellApps`** — Removes 9 Dell OEM apps (SupportAssist, CommandUpdate, Optimizer, Update, DigitalDelivery, MobileConnect, PartnerPromo + WinGet package IDs for CommandUpdate and Optimizer)
 - **`-RemoveLenovoApps`** — Removes 4 Lenovo OEM apps (Vantage/Companion, VantageService, LenovoID, LenovoNow)
-- **`-RemoveAsusApps`** — Removes 5 Asus/ROG apps (MyASUS ×2, SystemControl, BatteryHealthCharging, ArmouryCrate)
+- **`-RemoveAsusApps`** — Removes 6 Asus/ROG apps (MyASUS ×2, SystemControl, BatteryHealthCharging, ArmouryCrate + WinGet package ID for Armoury Crate)
 - **`-RemoveAcerApps`** — Removes 4 Acer apps (Portal, QuickAccess, AcerCare, CollectionS)
 
 ---
 
 ### 📋 Expanded App Catalog
 
-**15 new OEM app entries** added to `Config/Apps.json`:
+**18 new OEM app entries** added to `Config/Apps.json`:
 
 | Brand | New Apps |
 |---|---|
-| Dell | DellCommandUpdate, DellOptimizer, DellUpdate, PartnerPromo |
+| Dell | DellCommandUpdate, DellOptimizer, DellUpdate, PartnerPromo, CommandUpdate WinGet, Optimizer WinGet |
 | Lenovo | LenovoID, LenovoNow |
-| Asus | MyASUS, MyASUS (alt), ASUSSystemControl, ASUSBatteryHealthCharging, ArmouryCrate |
+| Asus | MyASUS, MyASUS (alt), ASUSSystemControl, ASUSBatteryHealthCharging, ArmouryCrate, ArmouryCrate WinGet |
 | Acer | AcerPortal, QuickAccess, AcerCare, AcerCollectionS |
 
 **5 new per-brand presets** added — available in the GUI app selection window:
 - HP OEM apps (20 apps)
-- Dell OEM apps (7 apps)
+- Dell OEM apps (9 apps)
 - Lenovo OEM apps (4 apps)
-- Asus OEM apps (5 apps)
+- Asus OEM apps (6 apps)
 - Acer OEM apps (4 apps)
-- Combined "OEM software" preset expanded to include all 40 OEM apps across all 5 brands
+- Combined "OEM software" preset expanded to include all 43 OEM apps across all 5 brands
 
 ---
 
@@ -93,6 +93,27 @@ All notable changes to Win11Debloat are documented in this file.
 |---|---|
 | `Win11Debloat.ps1` | +9 new parameters, dot-source for helper, OptimizeRAM expansion logic |
 | `Config/Features.json` | +8 new feature entries (99 → 107 total) |
-| `Config/Apps.json` | +15 new OEM app entries (140 → 155), Presets 2 → 7 |
+| `Config/Apps.json` | +18 new OEM app entries (140 → 158), Presets 2 → 7 |
 | `Scripts/Features/InvokeChanges.ps1` | +4 OEM removal switch cases (Dell, Lenovo, Asus, Acer) |
 | `Scripts/Features/TelemetryScheduledTasks.ps1` | Task list 8 → 13 entries |
+
+---
+
+### 🐛 Fixed
+
+- **Quick install now works** — The one-line `irm` command pointed at the raw
+
+  `Win11Debloat.ps1`, which cannot resolve `$PSScriptRoot` when executed as a
+  scriptblock. It now downloads and launches `Scripts/Get.ps1` instead.
+- **`Get.ps1` / `Get-Dev.ps1`** now download this fork
+  (`rizalxplo-dotcom/Win11Debloat-Optimized`) instead of upstream Raphire, and
+  their parameter blocks include all 9 new switches/sets.
+- **`-DisableHibernation`** now actually runs `powercfg /hibernate off`, so
+  `hiberfile.sys` is deleted immediately; undo runs `powercfg /hibernate on`.
+- **OEM removal** now supports WinGet-based Win32 packages for Dell
+  (`Dell.CommandUpdate`, `Dell.Optimizer`) and Asus (`Asus.ArmouryCrate`),
+  wired through `InvokeChanges.ps1`, `Apps.json`, and the brand presets.
+- **Docs URLs** fixed back to the real repository (`rizalxplo-dotcom`), release
+  badge replaced with a repo badge (no releases yet), discussions link replaced
+  with issues (discussions disabled).
+- **`.gitignore`** restored `LastUsedSettings.json` and `Logs/` entries.

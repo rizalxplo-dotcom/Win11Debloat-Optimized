@@ -85,7 +85,7 @@
     })
 
     $menuDocumentation.Add_Click({ Start-Process "https://github.com/Raphire/Win11Debloat/wiki" })
-    $menuReportBug.Add_Click({ Start-Process "https://github.com/Raphire/Win11Debloat/issues" })
+    $menuReportBug.Add_Click({ Start-Process "https://github.com/rizalxplo-dotcom/Win11Debloat-Optimized/issues" })
 
     $menuLogs.Add_Click({
         $logsFolder = Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) 'Logs'

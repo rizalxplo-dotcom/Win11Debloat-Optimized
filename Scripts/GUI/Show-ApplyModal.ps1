@@ -211,7 +211,7 @@ function Show-ApplyModal {
 
     $applyKofiBtn.Add_Click({
         if ($script:ApplyModalInErrorState) {
-            Start-Process "https://github.com/Raphire/Win11Debloat/issues/new"
+            Start-Process "https://github.com/rizalxplo-dotcom/Win11Debloat-Optimized/issues/new"
         } else {
             Start-Process "https://ko-fi.com/raphire"
         }

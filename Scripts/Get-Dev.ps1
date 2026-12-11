@@ -96,7 +96,19 @@ param (
     [switch]$ShowDriveLettersFirst,
     [switch]$ShowDriveLettersLast,
     [switch]$ShowNetworkDriveLettersFirst,
-    [switch]$HideDriveLetters
+    [switch]$HideDriveLetters,
+    # RAM & Service Optimizations
+    [switch]$DisableSysMain,
+    [switch]$DisableSearchIndexing,
+    [switch]$DisableHibernation,
+    [switch]$DisableActivityHistory,
+    # OEM App Removal
+    [switch]$RemoveDellApps,
+    [switch]$RemoveLenovoApps,
+    [switch]$RemoveAsusApps,
+    [switch]$RemoveAcerApps,
+    # Convenience meta-switch: applies all RAM optimizations at once
+    [switch]$OptimizeRAM
 )
 
 # Show error if current powershell environment does not have LanguageMode set to FullLanguage 
@@ -119,12 +131,14 @@ $tempArchivePath = Join-Path $tempRootPath 'win11debloat.zip'
 
 Write-Output "> Downloading Win11Debloat for development..."
 
-# Download latest version of Win11Debloat from GitHub master branch as zip archive
+# Download latest version of Win11Debloat-Optimized from GitHub main branch as zip archive
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
 try {
-    Invoke-RestMethod "https://github.com/Raphire/Win11Debloat/archive/refs/heads/master.zip" -OutFile $tempArchivePath
+    Invoke-RestMethod "https://github.com/rizalxplo-dotcom/Win11Debloat-Optimized/archive/refs/heads/main.zip" -OutFile $tempArchivePath -TimeoutSec 120
 }
 catch {
-    Write-Host "Error: Unable to fetch master branch from GitHub. Please check your internet connection and try again." -ForegroundColor Red
+    Write-Host "Error: Unable to fetch main branch from GitHub. Please check your internet connection and try again." -ForegroundColor Red
     Write-Output ""
     Write-Output "Press enter to exit..."
     Read-Host | Out-Null

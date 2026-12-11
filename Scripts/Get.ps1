@@ -96,7 +96,19 @@ param (
     [switch]$ShowDriveLettersFirst,
     [switch]$ShowDriveLettersLast,
     [switch]$ShowNetworkDriveLettersFirst,
-    [switch]$HideDriveLetters
+    [switch]$HideDriveLetters,
+    # RAM & Service Optimizations
+    [switch]$DisableSysMain,
+    [switch]$DisableSearchIndexing,
+    [switch]$DisableHibernation,
+    [switch]$DisableActivityHistory,
+    # OEM App Removal
+    [switch]$RemoveDellApps,
+    [switch]$RemoveLenovoApps,
+    [switch]$RemoveAsusApps,
+    [switch]$RemoveAcerApps,
+    # Convenience meta-switch: applies all RAM optimizations at once
+    [switch]$OptimizeRAM
 )
 
 # Show error if current powershell environment does not have LanguageMode set to FullLanguage 
@@ -119,17 +131,28 @@ $tempArchivePath = Join-Path $tempRootPath 'win11debloat.zip'
 
 Write-Output "> Downloading Win11Debloat..."
 
-# Download latest version of Win11Debloat from GitHub as zip archive
+# Download the latest Win11Debloat-Optimized release, falling back to the main branch
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+$forkRepoApiUrl = 'https://api.github.com/repos/rizalxplo-dotcom/Win11Debloat-Optimized/releases/latest'
+$forkBranchZipUrl = 'https://github.com/rizalxplo-dotcom/Win11Debloat-Optimized/archive/refs/heads/main.zip'
+
 try {
-    $LatestReleaseUri = (Invoke-RestMethod https://api.github.com/repos/Raphire/Win11Debloat/releases/latest).zipball_url
-    Invoke-RestMethod $LatestReleaseUri -OutFile $tempArchivePath
+    $LatestReleaseUri = (Invoke-RestMethod $forkRepoApiUrl -TimeoutSec 30).zipball_url
+    Invoke-RestMethod $LatestReleaseUri -OutFile $tempArchivePath -TimeoutSec 120
 }
 catch {
-    Write-Host "Error: Unable to fetch latest release from GitHub. Please check your internet connection and try again." -ForegroundColor Red
-    Write-Output ""
-    Write-Output "Press enter to exit..."
-    Read-Host | Out-Null
-    Exit
+    try {
+        Invoke-WebRequest -UseBasicParsing $forkBranchZipUrl -OutFile $tempArchivePath -TimeoutSec 120
+        Write-Output "> No release found, downloaded the main branch instead."
+    }
+    catch {
+        Write-Host "Error: Unable to download Win11Debloat-Optimized from GitHub. Please check your internet connection and try again." -ForegroundColor Red
+        Write-Output ""
+        Write-Output "Press enter to exit..."
+        Read-Host | Out-Null
+        Exit
+    }
 }
 
 # Remove old script folder if it exists, but keep configs, logs and backups

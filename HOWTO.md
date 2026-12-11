@@ -98,7 +98,9 @@ If you want more control, use individual parameters:
 
 ## OEM Bloatware Removal
 
-Win11Debloat now supports **5 major PC brands** for OEM software removal:
+Win11Debloat now supports **5 major PC brands** for OEM software removal.
+
+> **Note**: Store/Appx packages are removed automatically. Selected Win32 OEM apps are removed via WinGet when available (`Dell.CommandUpdate`, `Dell.Optimizer`, `Asus.ArmouryCrate`); other Win32 OEM apps are not touched and may need the vendor uninstaller. See the full limitations below.
 
 ### By Brand
 
@@ -106,13 +108,13 @@ Win11Debloat now supports **5 major PC brands** for OEM software removal:
 # HP (20 apps: SupportAssist, AIExperienceCenter, JumpStarts, etc.)
 .\Win11Debloat.ps1 -RemoveHPApps
 
-# Dell (7 apps: SupportAssist, CommandUpdate, Optimizer, PartnerPromo, etc.)
+# Dell (7 Store apps + 2 Win32 apps: SupportAssist, CommandUpdate, Optimizer, PartnerPromo, etc.)
 .\Win11Debloat.ps1 -RemoveDellApps
 
 # Lenovo (4 apps: Vantage, VantageService, LenovoID, LenovoNow)
 .\Win11Debloat.ps1 -RemoveLenovoApps
 
-# Asus / ROG (5 apps: MyASUS, SystemControl, BatteryHealth, ArmouryCrate)
+# Asus / ROG (5 Store apps + 1 Win32 app: MyASUS, SystemControl, BatteryHealth, ArmouryCrate)
 .\Win11Debloat.ps1 -RemoveAsusApps
 
 # Acer (4 apps: Portal, QuickAccess, AcerCare, CollectionS)
@@ -128,7 +130,7 @@ Win11Debloat now supports **5 major PC brands** for OEM software removal:
 ### Apps Removed Per Brand
 
 <details>
-<summary><b>Dell (7 apps)</b></summary>
+<summary><b>Dell (9 apps)</b></summary>
 
 | App | Package ID |
 |---|---|
@@ -139,6 +141,8 @@ Win11Debloat now supports **5 major PC brands** for OEM software removal:
 | Dell Optimizer | `DellInc.DellOptimizer` |
 | Dell Update | `DellInc.DellUpdate` |
 | Dell Partner Promo | `DellInc.PartnerPromo` |
+| Dell Command Update (WinGet) | `Dell.CommandUpdate` |
+| Dell Optimizer (WinGet) | `Dell.Optimizer` |
 
 </details>
 
@@ -155,7 +159,7 @@ Win11Debloat now supports **5 major PC brands** for OEM software removal:
 </details>
 
 <details>
-<summary><b>Asus / ROG (5 apps)</b></summary>
+<summary><b>Asus / ROG (6 apps)</b></summary>
 
 | App | Package ID |
 |---|---|
@@ -164,6 +168,7 @@ Win11Debloat now supports **5 major PC brands** for OEM software removal:
 | ASUS System Control | `AsusCorporation.ASUSSystemControl` |
 | ASUS Battery Health | `AsusCorporation.ASUSBatteryHealthCharging` |
 | Armoury Crate | `ASUSTeK.ArmouryCrate` |
+| Armoury Crate (WinGet) | `Asus.ArmouryCrate` |
 
 </details>
 
@@ -178,6 +183,8 @@ Win11Debloat now supports **5 major PC brands** for OEM software removal:
 | Acer Collection S | `AcerIncorporated.AcerCollectionS` |
 
 </details>
+
+**Limitations**: Removal is best-effort. Store/Appx packages are uninstalled directly; Win32 entries marked "(WinGet)" are uninstalled through WinGet and require WinGet to be installed. Win32 OEM apps that are not listed above (for example Dell SupportAssist Win32, Lenovo Vantage Win32, MyASUS Win32) are **not** removed by the script — use the vendor uninstaller for those. Removed Store apps can also be re-provisioned by Windows Update.
 
 ---
 
@@ -286,9 +293,9 @@ Disables Windows Timeline / Activity History which:
 | `-DisableSearchIndexing` | Set Windows Search to manual start | RAM |
 | `-DisableHibernation` | Disable hibernation + fast startup | Disk/RAM |
 | `-DisableActivityHistory` | Disable Activity History/Timeline | Privacy/RAM |
-| `-RemoveDellApps` | Remove 7 Dell OEM apps | OEM |
+| `-RemoveDellApps` | Remove 9 Dell OEM apps (7 Appx + 2 WinGet) | OEM |
 | `-RemoveLenovoApps` | Remove 4 Lenovo OEM apps | OEM |
-| `-RemoveAsusApps` | Remove 5 Asus/ROG OEM apps | OEM |
+| `-RemoveAsusApps` | Remove 6 Asus/ROG OEM apps (5 Appx + 1 WinGet) | OEM |
 | `-RemoveAcerApps` | Remove 4 Acer OEM apps | OEM |
 | `-OptimizeRAM` | Apply all 9 RAM tweaks at once | Meta |
 

@@ -2,11 +2,13 @@
 Backups/
 
 # Logs
+Logs/
 *.log
 Win11Debloat.log
 
 # User configs
 UserSettings/
+LastUsedSettings.json
 
 # OS files
 Thumbs.db

@@ -1,6 +1,7 @@
 # Win11Debloat-Optimized (Bahasa Indonesia)
 
-[![GitHub Release](https://img.shields.io/github/v/release/betmenXsec/Win11Debloat-Optimized?style=for-the-badge&label=Rilis%20Terbaru)](https://github.com/betmenXsec/Win11Debloat-Optimized/releases/latest)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-Win11Debloat--Optimized-181717?style=for-the-badge&logo=github)](https://github.com/rizalxplo-dotcom/Win11Debloat-Optimized)
+[![Laporkan Bug](https://img.shields.io/badge/Laporkan-Bug-red?style=for-the-badge&logo=github)](https://github.com/rizalxplo-dotcom/Win11Debloat-Optimized/issues)
 
 > [!NOTE]
 > Repositori ini adalah fork modifikasi dan optimasi kustom dari script asli **Win11Debloat** yang dibuat oleh **[Raphire](https://github.com/Raphire)**. Seluruh kredit untuk basis kode fondasi dan arsitekturnya sepenuhnya milik proyek asli: **[Raphire/Win11Debloat](https://github.com/Raphire/Win11Debloat)**.
@@ -18,13 +19,13 @@ Win11Debloat adalah script PowerShell ringan dan mudah digunakan yang memungkink
 ### Cara Cepat
 
 ```powershell
-# Buka PowerShell sebagai Administrator, lalu jalankan:
-& ([scriptblock]::Create((irm "https://raw.githubusercontent.com/betmenXsec/Win11Debloat-Optimized/main/Win11Debloat.ps1")))
+# Buka PowerShell (tidak perlu admin, script akan meminta elevasi), lalu jalankan:
+& ([scriptblock]::Create((irm "https://raw.githubusercontent.com/rizalxplo-dotcom/Win11Debloat-Optimized/main/Scripts/Get.ps1")))
 ```
 
 ### Cara Manual
 
-1. Download versi terbaru dan ekstrak file .ZIP
+1. [Download versi terbaru](https://github.com/rizalxplo-dotcom/Win11Debloat-Optimized/archive/refs/heads/main.zip) dan ekstrak file .ZIP
 2. Buka PowerShell sebagai Administrator
 3. Jalankan:
 ```powershell
@@ -54,7 +55,7 @@ Set-ExecutionPolicy Unrestricted -Scope Process -Force
 ### 🗑️ Penghapusan Aplikasi
 
 - Hapus berbagai macam aplikasi bawaan Windows.
-- **Hapus bloatware OEM per brand**: Dell (`-RemoveDellApps`), HP (`-RemoveHPApps`), Lenovo (`-RemoveLenovoApps`), Asus/ROG (`-RemoveAsusApps`), Acer (`-RemoveAcerApps`).
+- **Hapus bloatware OEM per brand**: Dell (`-RemoveDellApps`), HP (`-RemoveHPApps`), Lenovo (`-RemoveLenovoApps`), Asus/ROG (`-RemoveAsusApps`), Acer (`-RemoveAcerApps`). Best-effort: paket Store/Appx dihapus otomatis, ditambah aplikasi Win32 tertentu yang tersedia lewat WinGet; aplikasi OEM Win32 lainnya mungkin perlu di-uninstall manual lewat uninstaller vendor.
 
 ### 🔒 Privasi & Konten yang Disarankan
 
@@ -142,9 +143,9 @@ Set-ExecutionPolicy Unrestricted -Scope Process -Force
 | `-DisableSearchIndexing` | Ubah Windows Search ke manual | RAM |
 | `-DisableHibernation` | Nonaktifkan hibernasi + fast startup | Disk/RAM |
 | `-DisableActivityHistory` | Nonaktifkan Activity History/Timeline | Privasi/RAM |
-| `-RemoveDellApps` | Hapus 7 app OEM Dell | OEM |
+| `-RemoveDellApps` | Hapus 9 app OEM Dell (7 Appx + 2 WinGet) | OEM |
 | `-RemoveLenovoApps` | Hapus 4 app OEM Lenovo | OEM |
-| `-RemoveAsusApps` | Hapus 5 app OEM Asus/ROG | OEM |
+| `-RemoveAsusApps` | Hapus 6 app OEM Asus/ROG (5 Appx + 1 WinGet) | OEM |
 | `-RemoveAcerApps` | Hapus 4 app OEM Acer | OEM |
 | `-OptimizeRAM` | Terapkan semua 9 tweak RAM sekaligus | Meta |
 

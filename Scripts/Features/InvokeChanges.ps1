@@ -47,6 +47,20 @@ function Invoke-FeatureApply {
                     Get-Service -Name "WSearch" -ErrorAction SilentlyContinue | Where-Object { $_.Status -eq 'Running' } | Stop-Service -Force -ErrorAction SilentlyContinue
                 }
             }
+            'DisableHibernation' {
+                # The .reg file only flips HibernateEnabled/HiberbootEnabled. Running
+                # powercfg is required to actually delete hiberfil.sys (and to make the
+                # change take effect immediately rather than at the next boot).
+                if (-not $script:Params.ContainsKey("WhatIf")) {
+                    $hiberfilePath = Join-Path $env:SystemDrive 'hiberfil.sys'
+                    if (Test-Path -LiteralPath $hiberfilePath) {
+                        $powercfgOutput = & powercfg.exe /hibernate off 2>&1
+                        if ($LASTEXITCODE -ne 0) {
+                            Write-Warning "Failed to disable hibernation via powercfg, hiberfil.sys may not be removed: $powercfgOutput"
+                        }
+                    }
+                }
+            }
         }
         return
     }
@@ -87,7 +101,9 @@ function Invoke-FeatureApply {
                 'DellInc.DellCommandUpdate',
                 'DellInc.DellOptimizer',
                 'DellInc.DellUpdate',
-                'DellInc.PartnerPromo'
+                'DellInc.PartnerPromo',
+                'Dell.CommandUpdate',
+                'Dell.Optimizer'
             )
             Write-Host "> $applyText..."
             RemoveApps $appsList
@@ -110,7 +126,8 @@ function Invoke-FeatureApply {
                 'AsusCorporation.ASUSSystemControl',
                 'AsusCorporation.ASUSBatteryHealthCharging',
                 'ASUSTeK.ArmouryCrate',
-                'B9ECED6F.MyAsus'
+                'B9ECED6F.MyAsus',
+                'Asus.ArmouryCrate'
             )
             Write-Host "> $applyText..."
             RemoveApps $appsList
@@ -257,6 +274,16 @@ function Invoke-FeatureUndo {
         'DisableSearchIndexing' {
             if (-not $script:Params.ContainsKey("WhatIf")) {
                 Get-Service -Name "WSearch" -ErrorAction SilentlyContinue | Where-Object { $_.Status -ne 'Running' } | Start-Service -ErrorAction SilentlyContinue
+            }
+            return
+        }
+        'DisableHibernation' {
+            # Recreate hiberfil.sys and restore the hibernate/fast startup state.
+            if (-not $script:Params.ContainsKey("WhatIf")) {
+                $powercfgOutput = & powercfg.exe /hibernate on 2>&1
+                if ($LASTEXITCODE -ne 0) {
+                    Write-Warning "Failed to re-enable hibernation via powercfg: $powercfgOutput"
+                }
             }
             return
         }

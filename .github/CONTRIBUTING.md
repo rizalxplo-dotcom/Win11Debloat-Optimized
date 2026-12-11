@@ -2,15 +2,15 @@
 
 We welcome contributions from the community. You can contribute to Win11Debloat by:
 
-- Reporting issues and bugs [here](https://github.com/Raphire/Win11Debloat/issues/new?template=bug_report.yml)
-- Submitting feature requests [here](https://github.com/Raphire/Win11Debloat/issues/new?template=feature_request.yml)
+- Reporting issues and bugs [here](https://github.com/rizalxplo-dotcom/Win11Debloat-Optimized/issues/new?template=bug_report.yml)
+- Submitting feature requests [here](https://github.com/rizalxplo-dotcom/Win11Debloat-Optimized/issues/new?template=feature_request.yml)
 - Testing Win11Debloat
 - Creating a pull request
 - Improving the documentation
 
 # Testing Win11Debloat
 
-You can help us test the latest changes and additions to the script. If you encounter any issues, please report them [here](https://github.com/Raphire/Win11Debloat/issues/new?template=bug_report.yml).
+You can help us test the latest changes and additions to the script. If you encounter any issues, please report them [here](https://github.com/rizalxplo-dotcom/Win11Debloat-Optimized/issues/new?template=bug_report.yml).
 
 > [!WARNING]
 > The prerelease version of Win11Debloat is meant for developers to test the script. Don't use this in production environments!
@@ -380,6 +380,6 @@ UI Groups allow features to be grouped together in the GUI with a combobox (drop
 
 If you have questions about contributing, feel free to:
 
-- Open a [discussion](https://github.com/Raphire/Win11Debloat/discussions)
+- Open a [new issue](https://github.com/rizalxplo-dotcom/Win11Debloat-Optimized/issues) (GitHub Discussions are disabled)
 - Comment on an existing issue
 - Ask in your pull request
